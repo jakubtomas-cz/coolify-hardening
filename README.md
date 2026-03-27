@@ -190,12 +190,27 @@ Coolify can manage additional servers remotely over SSH — Docker is the only r
 ```
 1. Provision a fresh Ubuntu server (remote)
 2. Add your SSH public key to the remote server (as root)
-3. Add the server in the Coolify UI — Coolify will install Docker and copy its SSH key into /root/.ssh/authorized_keys
+3. Add the server in the Coolify UI — copy Coolify's public key and add it to the remote server (see below)
 4. Run this script on the remote server: sudo bash coolify-hardening.sh
 5. Close Coolify-specific ports that are not needed on a remote server (see below)
 ```
 
 **Step 3 must happen before running the script.** The script aborts if `/root/.ssh/authorized_keys` is empty — Coolify's SSH key must already be there.
+
+### Copying Coolify's SSH key to the remote server (Step 3)
+
+When you add a new server in the Coolify UI (**Servers → Add a Server**), Coolify displays its public key on that screen — copy it from there.
+
+Then on the **remote server**, append it to root's authorized keys:
+
+```bash
+mkdir -p /root/.ssh
+echo "ssh-ed25519 AAAA..." >> /root/.ssh/authorized_keys   # paste the full key copied from the Coolify UI
+chmod 700 /root/.ssh
+chmod 600 /root/.ssh/authorized_keys
+```
+
+Once the key is in place, return to the Coolify UI and validate the connection.
 
 **Close ports that only belong on the main Coolify server:**
 
