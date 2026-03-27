@@ -100,11 +100,28 @@ Once installed, open `http://your-server-ip:8000` in your browser and complete t
 
 ## Running the Script
 
+### Option A — Download directly on the server (recommended)
+
+SSH into your server with:
+
+```bash
+ssh root@your-server-ip
+```
+
+Then run:
+
+```bash
+curl -o coolify-hardening.sh https://raw.githubusercontent.com/jakubtomas-cz/coolify-hardening/main/coolify-hardening.sh
+sudo bash coolify-hardening.sh
+```
+
+### Option B — Clone locally and transfer
+
 ### 1. Clone the repo to your local machine
 
 ```bash
-git clone https://github.com/jakubtomas-cz/ubuntu-hardening.git
-cd ubuntu-hardening
+git clone https://github.com/jakubtomas-cz/coolify-hardening.git
+cd coolify-hardening
 ```
 
 ### 2. Transfer the script to the server
