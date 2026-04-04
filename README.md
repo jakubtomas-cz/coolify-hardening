@@ -199,7 +199,7 @@ Coolify can manage additional servers remotely over SSH — Docker is the only r
 
 ### Copying Coolify's SSH key to the remote server (Step 3)
 
-When you add a new server in the Coolify UI (**Servers → Add a Server**), Coolify displays its public key on that screen — copy it from there.
+When you add a new server in the Coolify UI (**Servers → Add a Server**), Coolify displays its public key on that screen — copy it from there. If the key is not shown, you can find it under **Keys & Tokens** in the Coolify UI.
 
 Then on the **remote server**, append it to root's authorized keys:
 
