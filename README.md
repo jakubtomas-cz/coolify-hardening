@@ -19,7 +19,7 @@ A bash script that hardens Ubuntu servers (20.04 / 22.04 / 24.04 LTS) running [C
 
 | # | Area | Details |
 |---|------|---------|
-| 1 | System updates | Full upgrade + automatic unattended security updates |
+| 1 | System updates | Full upgrade + unattended upgrades (security + stable updates, no auto-reboot) |
 | 2 | SSH hardening | Key-only root auth, password auth disabled, rate limits, verbose logging |
 | 3 | Firewall (UFW) | Deny all incoming by default, allow SSH + all Coolify ports |
 | 4 | Fail2Ban | Bans IPs after 3 failed SSH attempts for 1 hour |

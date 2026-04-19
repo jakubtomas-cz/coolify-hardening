@@ -50,12 +50,37 @@ apt-get autoremove -y
 # 2. Automatic Security Updates
 # -------------------------------------------------------------------
 log "--- Enabling unattended security upgrades ---"
-apt-get install -y unattended-upgrades apt-listchanges
+apt-get install -y unattended-upgrades
+
+# Schedule: refresh lists daily, download and apply upgrades daily, clean weekly
 cat > /etc/apt/apt.conf.d/20auto-upgrades <<'EOF'
 APT::Periodic::Update-Package-Lists "1";
+APT::Periodic::Download-Upgradeable-Packages "1";
 APT::Periodic::Unattended-Upgrade "1";
 APT::Periodic::AutocleanInterval "7";
 EOF
+
+# Policy: which origins to auto-upgrade and how to behave
+cat > /etc/apt/apt.conf.d/50unattended-upgrades <<'EOF'
+Unattended-Upgrade::Allowed-Origins {
+    "${distro_id}:${distro_codename}";
+    "${distro_id}:${distro_codename}-security";
+    "${distro_id}ESMApps:${distro_codename}-apps-security";
+    "${distro_id}ESM:${distro_codename}-infra-security";
+    "${distro_id}:${distro_codename}-updates";
+};
+Unattended-Upgrade::Package-Blacklist {};
+Unattended-Upgrade::DevRelease "false";
+Unattended-Upgrade::AutoFixInterruptedDpkg "true";
+Unattended-Upgrade::MinimalSteps "true";
+Unattended-Upgrade::Remove-Unused-Dependencies "true";
+Unattended-Upgrade::Automatic-Reboot "false";
+Unattended-Upgrade::Mail "";
+Unattended-Upgrade::MailReport "only-on-error";
+EOF
+
+# Ensure the systemd timers that drive unattended-upgrades are active
+systemctl enable --now apt-daily.timer apt-daily-upgrade.timer
 
 # -------------------------------------------------------------------
 # 3. SSH Hardening
